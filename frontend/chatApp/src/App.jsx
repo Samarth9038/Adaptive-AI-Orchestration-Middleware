@@ -1,13 +1,22 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import ChatBar from "./ChatBar"
 import ApiSetter from "./ApiSetter"
 function App() {
+  const [userId, setUserId] = useState("")
 
+  useEffect(()=>{
+    let sessionUserId = sessionStorage.getItem("chatUserId")
+    if (!sessionUserId) {
+      sessionUserId = crypto.randomUUID();
+      sessionStorage.setItem("chatUserId", sessionUserId)
+    }
+    setUserId(sessionUserId)
+  }, [])
   return (
     <>
-      <div className="min-h-screen bg-[radial-gradient(circle_at_50%_50%,_#010d1b,_#000409)]">
-        <ApiSetter/>
-        <ChatBar />
+      <div className="min-h-screen bg-radial from-[#000409] to-[#010d1b]">
+        <ApiSetter />
+        <ChatBar userId={userId} />
       </div>
     </>
   )
