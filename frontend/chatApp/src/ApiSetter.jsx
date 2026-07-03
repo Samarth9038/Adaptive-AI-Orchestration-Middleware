@@ -86,13 +86,15 @@ function ApiSetter() {
         </button>
         <h2 className="mb-4 text-xl font-bold">API Configuration</h2>
         <input type="password" value={apiKey} onChange={(e) => {setApi(e.target.value)}} placeholder="Paste your API key" className="mb-6 w-full rounded-lg border-0 bg-gray-800 px-4 py-2 text-white outline-none focus:border-gray-500 focus:ring-0" />
-        
-        <div className='flex'>
-            <button name='off' onClick={handlePreset} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'off'?"outline outline-2 outline-blue-400":""}`}>Off</button>
-            <button name='Low' onClick={handlePreset} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'Low'?"outline outline-2 outline-blue-400":""}`}>Low</button>
-            <button name='Medium' onClick={handlePreset} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'Medium'?"outline outline-2 outline-blue-400":""}`}>Medium</button>
-            <button name='High' onClick={handlePreset} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'High'?"outline outline-2 outline-blue-400":""}`}>High</button>
-            <button name='Custom' onClick={(e)=>{setSelected(e.target.name)}} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'Custom'?"outline outline-2 outline-blue-400":""}`}>Custom</button>
+        <div className='flex flex-col items-center'>
+            <h2 className='text-xl m-1 font-bold text-gray-300 min-w-[3ch]'>Safety Filter</h2>
+            <div className='flex gap-[1ch]'>
+                <button name='off' onClick={handlePreset} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'off'?"outline outline-2 outline-blue-400":""}`}>Off</button>
+                <button name='Low' onClick={handlePreset} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'Low'?"outline outline-2 outline-blue-400":""}`}>Low</button>
+                <button name='Medium' onClick={handlePreset} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'Medium'?"outline outline-2 outline-blue-400":""}`}>Medium</button>
+                <button name='High' onClick={handlePreset} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'High'?"outline outline-2 outline-blue-400":""}`}>High</button>
+                <button name='Custom' onClick={(e)=>{setSelected(e.target.name)}} className={`bg-blue-950 rounded-2xl p-3 mx-auto transform-outline ${selected === 'Custom'?"outline outline-2 outline-blue-400":""}`}>Custom</button>
+            </div>
         </div>
 
         <h2 className='text-xl mt-1 font-bold text-gray-300 min-w-[3ch]'>Prompt Injection</h2>
